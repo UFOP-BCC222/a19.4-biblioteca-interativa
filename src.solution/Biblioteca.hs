@@ -72,12 +72,10 @@ pesquisarLivrosPorTitulo termo =
   where
     normalizar = map toLower
 
--- TODO (aula, etapa 1): refatorar com (<$>) ou fmap.
+-- Etapa 1: uma transformação pura sobre um resultado Maybe.
 tituloDoLivro :: Int -> [Livro] -> Maybe String
 tituloDoLivro codigo acervo =
-  case buscarLivro codigo acervo of
-    Nothing -> Nothing
-    Just livro -> Just (titulo livro)
+  titulo <$> buscarLivro codigo acervo
 
 -- TODO (aula, etapa 2): refatorar com (<$>) e (<*>).
 -- As duas consultas são determinadas antes de se conhecerem os resultados.
