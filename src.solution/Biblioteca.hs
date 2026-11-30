@@ -84,16 +84,12 @@ criarSolicitacao codigo matricula biblioteca =
     <$> buscarLivro codigo (livros biblioteca)
     <*> buscarUsuario matricula (usuarios biblioteca)
 
--- TODO (aula, etapa 3): refatorar com (>>=) ou do.
--- É preciso conhecer a matrícula registrada para consultar o usuário.
+-- Etapa 3: o usuário a consultar depende da reserva localizada.
 nomeDoReservante :: Int -> Biblioteca -> Maybe String
-nomeDoReservante codigo biblioteca =
-  case buscarReservaDoLivro codigo (reservas biblioteca) of
-    Nothing -> Nothing
-    Just reserva ->
-      case buscarUsuario (matriculaReservante reserva) (usuarios biblioteca) of
-        Nothing -> Nothing
-        Just usuario -> Just (nomeUsuario usuario)
+nomeDoReservante codigo biblioteca = do
+  reserva <- buscarReservaDoLivro codigo (reservas biblioteca)
+  usuario <- buscarUsuario (matriculaReservante reserva) (usuarios biblioteca)
+  pure (nomeUsuario usuario)
 
 verificarDisponibilidade :: Livro -> Biblioteca -> Maybe ()
 verificarDisponibilidade livro biblioteca =
@@ -110,15 +106,10 @@ registrarReserva livro usuario biblioteca =
           ++ [Reserva (codigoLivro livro) (matriculaUsuario usuario)]
     }
 
--- TODO (aula, etapa 3): refatorar com notação do.
+-- Etapa 3: a falha de qualquer passo interrompe o encadeamento.
 reservar :: Int -> Int -> Biblioteca -> Maybe Biblioteca
-reservar codigo matricula biblioteca =
-  case buscarLivro codigo (livros biblioteca) of
-    Nothing -> Nothing
-    Just livro ->
-      case buscarUsuario matricula (usuarios biblioteca) of
-        Nothing -> Nothing
-        Just usuario ->
-          case verificarDisponibilidade livro biblioteca of
-            Nothing -> Nothing
-            Just () -> Just (registrarReserva livro usuario biblioteca)
+reservar codigo matricula biblioteca = do
+  livro <- buscarLivro codigo (livros biblioteca)
+  usuario <- buscarUsuario matricula (usuarios biblioteca)
+  verificarDisponibilidade livro biblioteca
+  pure (registrarReserva livro usuario biblioteca)
