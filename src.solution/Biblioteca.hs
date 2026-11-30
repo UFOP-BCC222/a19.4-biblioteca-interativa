@@ -77,16 +77,12 @@ tituloDoLivro :: Int -> [Livro] -> Maybe String
 tituloDoLivro codigo acervo =
   titulo <$> buscarLivro codigo acervo
 
--- TODO (aula, etapa 2): refatorar com (<$>) e (<*>).
--- As duas consultas são determinadas antes de se conhecerem os resultados.
+-- Etapa 2: duas consultas escolhidas independentemente e combinadas.
 criarSolicitacao :: Int -> Int -> Biblioteca -> Maybe Solicitacao
 criarSolicitacao codigo matricula biblioteca =
-  case buscarLivro codigo (livros biblioteca) of
-    Nothing -> Nothing
-    Just livro ->
-      case buscarUsuario matricula (usuarios biblioteca) of
-        Nothing -> Nothing
-        Just usuario -> Just (Solicitacao livro usuario)
+  Solicitacao
+    <$> buscarLivro codigo (livros biblioteca)
+    <*> buscarUsuario matricula (usuarios biblioteca)
 
 -- TODO (aula, etapa 3): refatorar com (>>=) ou do.
 -- É preciso conhecer a matrícula registrada para consultar o usuário.
