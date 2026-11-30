@@ -1,0 +1,44 @@
+name: Autograding - Biblioteca interativa
+
+on:
+  - push
+  - workflow_dispatch
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE20: true
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.14.1'
+          cabal-version: '3.18.2.0'
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/packages
+            ~/.cabal/store
+            dist-newstyle
+          key: ${{ runner.os }}-ghc-9.14.1-${{ hashFiles('**/a19p4-biblioteca-interativa.cabal') }}
+          restore-keys: |
+            ${{ runner.os }}-ghc-9.14.1-
+
+      - name: Compilar e preparar testes
+        run: cabal build --enable-tests
+
+      - name: Executar testes publicos
+        run: cabal test --test-show-details=direct
+
+      - name: Run Autograding Tests
+        uses: education/autograding@v1

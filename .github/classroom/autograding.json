@@ -1,0 +1,44 @@
+{
+  "tests": [
+    {
+      "name": "Consultas",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run a19p4-biblioteca-interativa:test:a19p4-biblioteca-interativa-test -- --no-color --match \"consultas\"",
+      "input": "",
+      "output": "5 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "Solicitacoes aplicativas",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run a19p4-biblioteca-interativa:test:a19p4-biblioteca-interativa-test -- --no-color --match \"solicitacoes\"",
+      "input": "",
+      "output": "3 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 2
+    },
+    {
+      "name": "Reservas e consultas dependentes",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run a19p4-biblioteca-interativa:test:a19p4-biblioteca-interativa-test -- --no-color --match \"reservas\"",
+      "input": "",
+      "output": "7 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 4
+    },
+    {
+      "name": "Arquivos TSV",
+      "setup": "",
+      "run": "LANG=C.UTF-8 cabal run a19p4-biblioteca-interativa:test:a19p4-biblioteca-interativa-test -- --no-color --match \"arquivos TSV\"",
+      "input": "",
+      "output": "5 examples, 0 failures",
+      "comparison": "included",
+      "timeout": 60,
+      "points": 2
+    }
+  ]
+}

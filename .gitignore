@@ -1,0 +1,10 @@
+dist-newstyle/
+.cabal-sandbox/
+cabal.sandbox.config
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+.stack-work/
+.DS_Store
+*~

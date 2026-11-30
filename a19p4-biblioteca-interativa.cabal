@@ -1,0 +1,39 @@
+cabal-version:      3.0
+name:               a19p4-biblioteca-interativa
+version:            0.1.0.0
+build-type:         Simple
+license:            NONE
+author:             BCC111
+synopsis:           Biblioteca interativa - refatoracao guiada de Functor, Applicative e Monad
+category:           Education
+extra-source-files: dados/*.tsv
+
+common warnings
+  ghc-options:      -Wall
+
+library
+  import:           warnings
+  exposed-modules:  Biblioteca, Persistencia
+  hs-source-dirs:   src
+  build-depends:    base >= 4.14 && < 5,
+                    filepath >= 1.4 && < 2
+  default-language: Haskell2010
+
+executable a19p4-biblioteca-interativa-exe
+  import:           warnings
+  main-is:          Main.hs
+  hs-source-dirs:   app
+  build-depends:    base >= 4.14 && < 5,
+                    filepath >= 1.4 && < 2,
+                    a19p4-biblioteca-interativa
+  default-language: Haskell2010
+
+test-suite a19p4-biblioteca-interativa-test
+  import:           warnings
+  type:             exitcode-stdio-1.0
+  main-is:          MainSpec.hs
+  hs-source-dirs:   test
+  build-depends:    base >= 4.14 && < 5,
+                    hspec >= 2.7 && < 3,
+                    a19p4-biblioteca-interativa
+  default-language: Haskell2010
